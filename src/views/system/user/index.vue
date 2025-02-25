@@ -131,8 +131,8 @@
 
           <pagination
             v-show="total > 0"
-            v-model:page="queryParams.pageNum"
-            v-model:limit="queryParams.pageSize"
+            v-model:page="queryParams.page"
+            v-model:limit="queryParams.size"
             :total="total"
             @pagination="getList"
           />
@@ -365,8 +365,8 @@ const initFormData: UserForm = {
 const initData: PageData<UserForm, UserQuery> = {
   form: { ...initFormData },
   queryParams: {
-    pageNum: 1,
-    pageSize: 10,
+    page: 1,
+    size: 10,
     userName: '',
     phonenumber: '',
     status: 0,
@@ -453,14 +453,14 @@ const handleNodeClick = (data: DeptVO) => {
 
 /** 搜索按钮操作 */
 const handleQuery = () => {
-  queryParams.value.pageNum = 1;
+  queryParams.value.page = 1;
   getList();
 };
 /** 重置按钮操作 */
 const resetQuery = () => {
   dateRange.value = ['', ''];
   queryFormRef.value?.resetFields();
-  queryParams.value.pageNum = 1;
+  queryParams.value.page = 1;
   queryParams.value.deptId = undefined;
   deptTreeRef.value?.setCurrentKey(undefined);
   handleQuery();

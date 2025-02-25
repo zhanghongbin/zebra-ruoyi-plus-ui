@@ -103,7 +103,7 @@
         </el-table-column> -->
       </el-table>
 
-      <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total" @pagination="getList" />
+      <pagination v-show="total > 0" v-model:page="queryParams.page" v-model:limit="queryParams.size" :total="total" @pagination="getList" />
     </el-card>
     <!-- 操作日志详细 -->
     <el-dialog v-model="dialog.visible" title="操作日志详细" width="700px" append-to-body>
@@ -187,8 +187,8 @@ const data = reactive<PageData<OperLogForm, OperLogQuery>>({
     createTime: ''
   },
   queryParams: {
-    pageNum: 1,
-    pageSize: 10,
+    page: 1,
+    size: 10,
     operIp: '',
     module: '',
     operName: '',

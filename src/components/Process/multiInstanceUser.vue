@@ -60,8 +60,8 @@
 
             <pagination
               v-show="total > 0"
-              v-model:page="queryParams.pageNum"
-              v-model:limit="queryParams.pageSize"
+              v-model:page="queryParams.page"
+              v-model:limit="queryParams.size"
               :total="total"
               @pagination="handleQuery"
             />
@@ -148,8 +148,8 @@ const userIds = ref<Array<number | string>>([]);
 //加签或者减签
 const multiInstance = ref('');
 const queryParams = ref<Record<string, any>>({
-  pageNum: 1,
-  pageSize: 10,
+  page: 1,
+  size: 10,
   userName: '',
   nickName: '',
   taskId: ''
@@ -221,13 +221,13 @@ const getDeleteMultiInstanceList = async (taskId: string) => {
 };
 /** 搜索按钮操作 */
 const handleQuery = () => {
-  queryParams.value.pageNum = 1;
+  queryParams.value.page = 1;
   getAddMultiInstanceList(queryParams.value.taskId, userIds.value);
 };
 
 /** 重置按钮操作 */
 const resetQuery = () => {
-  queryParams.value.pageNum = 1;
+  queryParams.value.page = 1;
   queryParams.value.deptId = undefined;
   queryParams.value.userName = undefined;
   queryParams.value.nickName = undefined;

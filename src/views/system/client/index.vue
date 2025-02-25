@@ -78,7 +78,7 @@
         </el-table-column>
       </el-table>
 
-      <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total" @change="getList" />
+      <pagination v-show="total > 0" v-model:page="queryParams.page" v-model:limit="queryParams.size" :total="total" @change="getList" />
     </el-card>
     <!-- 添加或修改客户端管理对话框 -->
     <el-dialog v-model="dialog.visible" :title="dialog.title" width="500px" append-to-body>
@@ -157,8 +157,8 @@ const initFormData: ClientForm = {
 const data = reactive<PageData<ClientForm, ClientQuery>>({
   form: { ...initFormData },
   queryParams: {
-    pageNum: 1,
-    pageSize: 10,
+    page: 1,
+    size: 10,
     clientId: undefined,
     clientKey: undefined,
     clientSecret: undefined,

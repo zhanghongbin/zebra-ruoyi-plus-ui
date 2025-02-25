@@ -54,8 +54,8 @@
       </el-table>
       <pagination
         v-show="total > 0"
-        v-model:page="queryParams.pageNum"
-        v-model:limit="queryParams.pageSize"
+        v-model:page="queryParams.page"
+        v-model:limit="queryParams.size"
         :total="total"
         @pagination="handleQuery"
       />
@@ -87,8 +87,8 @@ const total = ref(0);
 const taskList = ref([]);
 // 查询参数
 const queryParams = ref<TaskQuery>({
-  pageNum: 1,
-  pageSize: 10,
+  page: 1,
+  size: 10,
   name: undefined,
   processDefinitionName: undefined,
   processDefinitionKey: undefined
@@ -100,8 +100,8 @@ const handleQuery = () => {
 /** 重置按钮操作 */
 const resetQuery = () => {
   queryFormRef.value?.resetFields();
-  queryParams.value.pageNum = 1;
-  queryParams.value.pageSize = 10;
+  queryParams.value.page = 1;
+  queryParams.value.size = 10;
   handleQuery();
 };
 // 多选框选中数据

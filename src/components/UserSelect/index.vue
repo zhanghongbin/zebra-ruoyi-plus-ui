@@ -80,8 +80,8 @@
 
             <pagination
               v-show="total > 0"
-              v-model:page="queryParams.pageNum"
-              v-model:limit="queryParams.pageSize"
+              v-model:page="queryParams.page"
+              v-model:limit="queryParams.size"
               :total="total"
               @pagination="pageList"
             />
@@ -137,8 +137,8 @@ const userDialog = useDialog({
 });
 
 const queryParams = ref<UserQuery>({
-  pageNum: 1,
-  pageSize: 10,
+  page: 1,
+  size: 10,
   userName: '',
   phonenumber: '',
   status: '',

@@ -93,8 +93,8 @@
       <pagination
         v-if="total > 0"
         v-model:total="total"
-        v-model:page="queryParams.pageNum"
-        v-model:limit="queryParams.pageSize"
+        v-model:page="queryParams.page"
+        v-model:limit="queryParams.size"
         @pagination="getList"
       />
     </el-card>
@@ -249,8 +249,8 @@ const initForm: RoleForm = {
 const data = reactive<PageData<RoleForm, RoleQuery>>({
   form: { ...initForm },
   queryParams: {
-    pageNum: 1,
-    pageSize: 10,
+    page: 1,
+    size: 10,
     roleName: '',
     roleKey: '',
     status: 0

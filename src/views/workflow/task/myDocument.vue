@@ -95,8 +95,8 @@
           </el-table>
           <pagination
             v-show="total > 0"
-            v-model:page="queryParams.pageNum"
-            v-model:limit="queryParams.pageSize"
+            v-model:page="queryParams.page"
+            v-model:limit="queryParams.size"
             :total="total"
             @pagination="getList"
           />
@@ -147,8 +147,8 @@ interface CategoryOption {
 const tab = ref('running');
 // 查询参数
 const queryParams = ref<ProcessInstanceQuery>({
-  pageNum: 1,
-  pageSize: 10,
+  page: 1,
+  size: 10,
   name: undefined,
   categoryCode: undefined
 });
@@ -198,8 +198,8 @@ const handleQuery = () => {
 const resetQuery = () => {
   queryFormRef.value?.resetFields();
   queryParams.value.categoryCode = '';
-  queryParams.value.pageNum = 1;
-  queryParams.value.pageSize = 10;
+  queryParams.value.page = 1;
+  queryParams.value.size = 10;
   handleQuery();
 };
 // 多选框选中数据

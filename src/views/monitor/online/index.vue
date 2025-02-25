@@ -19,12 +19,12 @@
     <el-card shadow="hover">
       <el-table
         v-loading="loading"
-        :data="onlineList.slice((queryParams.pageNum - 1) * queryParams.pageSize, queryParams.pageNum * queryParams.pageSize)"
+        :data="onlineList.slice((queryParams.page - 1) * queryParams.size, queryParams.page * queryParams.size)"
         style="width: 100%"
       >
         <el-table-column label="序号" width="50" type="index" align="center">
           <template #default="scope">
-            <span>{{ (queryParams.pageNum - 1) * queryParams.pageSize + scope.$index + 1 }}</span>
+            <span>{{ (queryParams.page - 1) * queryParams.size + scope.$index + 1 }}</span>
           </template>
         </el-table-column>
         <el-table-column label="会话编号" align="center" prop="tokenId" :show-overflow-tooltip="true" />
@@ -55,7 +55,7 @@
         </el-table-column>
       </el-table>
 
-      <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total" />
+      <pagination v-show="total > 0" v-model:page="queryParams.page" v-model:limit="queryParams.size" :total="total" />
     </el-card>
   </div>
 </template>
@@ -76,8 +76,8 @@ const total = ref(0);
 const queryFormRef = ref<ElFormInstance>();
 
 const queryParams = ref<OnlineQuery>({
-  pageNum: 1,
-  pageSize: 10,
+  page: 1,
+  size: 10,
   ipaddr: '',
   userName: ''
 });

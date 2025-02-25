@@ -93,8 +93,8 @@
           </el-table>
           <pagination
             v-show="total > 0"
-            v-model:page="queryParams.pageNum"
-            v-model:limit="queryParams.pageSize"
+            v-model:page="queryParams.page"
+            v-model:limit="queryParams.size"
             :total="total"
             @pagination="getList"
           />
@@ -186,8 +186,8 @@ const initFormData: ModelForm = {
 const data = reactive<PageData<ModelForm, ModelQuery>>({
   form: { ...initFormData },
   queryParams: {
-    pageNum: 1,
-    pageSize: 10,
+    page: 1,
+    size: 10,
     name: '',
     key: '',
     categoryCode: ''
@@ -230,15 +230,15 @@ watchEffect(
 
 /** 搜索按钮操作 */
 const handleQuery = () => {
-  queryParams.value.pageNum = 1;
+  queryParams.value.page = 1;
   getList();
 };
 /** 重置按钮操作 */
 const resetQuery = () => {
   queryFormRef.value?.resetFields();
   queryParams.value.categoryCode = '';
-  queryParams.value.pageNum = 1;
-  queryParams.value.pageSize = 10;
+  queryParams.value.page = 1;
+  queryParams.value.size = 10;
   handleQuery();
 };
 // 多选框选中数据

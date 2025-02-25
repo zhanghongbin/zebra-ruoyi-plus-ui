@@ -177,7 +177,7 @@ const close = () => {
     name: undefined,
     params: undefined,
     redirectedFrom: undefined,
-    query: { t: Date.now().toString(), pageNum: route.query.pageNum }
+    query: { t: Date.now().toString(), page: route.query.page }
   };
   proxy?.$tab.closeOpenPage(obj);
 };

@@ -104,8 +104,8 @@ const initFormData: LeaveForm = {
 const data = reactive<PageData<LeaveForm, LeaveQuery>>({
   form: { ...initFormData },
   queryParams: {
-    pageNum: 1,
-    pageSize: 10,
+    page: 1,
+    size: 10,
     startLeaveDays: undefined,
     endLeaveDays: undefined
   },

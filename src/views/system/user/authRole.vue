@@ -24,13 +24,13 @@
           ref="tableRef"
           v-loading="loading"
           :row-key="getRowKey"
-          :data="roles.slice((pageNum - 1) * pageSize, pageNum * pageSize)"
+          :data="roles.slice((page - 1) * size, page * size)"
           @row-click="clickRow"
           @selection-change="handleSelectionChange"
         >
           <el-table-column label="序号" width="55" type="index" align="center">
             <template #default="scope">
-              <span>{{ (pageNum - 1) * pageSize + scope.$index + 1 }}</span>
+              <span>{{ (page - 1) * size + scope.$index + 1 }}</span>
             </template>
           </el-table-column>
           <el-table-column type="selection" :reserve-selection="true" width="55"></el-table-column>
@@ -43,7 +43,7 @@
             </template>
           </el-table-column>
         </el-table>
-        <pagination v-show="total > 0" v-model:page="pageNum" v-model:limit="pageSize" :total="total" />
+        <pagination v-show="total > 0" v-model:page="page" v-model:limit="size" :total="total" />
         <div style="text-align: center; margin-left: -120px; margin-top: 30px">
           <el-button type="primary" @click="submitForm()">提交</el-button>
           <el-button @click="close()">返回</el-button>
@@ -66,8 +66,8 @@ const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 
 const loading = ref(true);
 const total = ref(0);
-const pageNum = ref(1);
-const pageSize = ref(10);
+const page = ref(1);
+const size = ref(10);
 const roleIds = ref<Array<string | number>>([]);
 const roles = ref<RoleVO[]>([]);
 const form = ref<Partial<UserForm>>({

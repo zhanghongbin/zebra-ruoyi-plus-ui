@@ -60,7 +60,7 @@
         <el-table-column type="selection" align="center" width="55"></el-table-column>
         <el-table-column label="序号" type="index" width="50" align="center">
           <template #default="scope">
-            <span>{{ (queryParams.pageNum - 1) * queryParams.pageSize + scope.$index + 1 }}</span>
+            <span>{{ (queryParams.page - 1) * queryParams.size + scope.$index + 1 }}</span>
           </template>
         </el-table-column>
         <el-table-column label="数据源" align="center" prop="dataName" :show-overflow-tooltip="true" />
@@ -89,7 +89,7 @@
           </template>
         </el-table-column>
       </el-table>
-      <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total" @pagination="getList" />
+      <pagination v-show="total > 0" v-model:page="queryParams.page" v-model:limit="queryParams.size" :total="total" @pagination="getList" />
     </el-card>
 
     <!-- 预览界面 -->
@@ -136,8 +136,8 @@ const queryFormRef = ref<ElFormInstance>();
 const importRef = ref<InstanceType<typeof ImportTable>>();
 
 const queryParams = ref<TableQuery>({
-  pageNum: 1,
-  pageSize: 10,
+  page: 1,
+  size: 10,
   tableName: '',
   tableComment: '',
   dataName: ''
@@ -159,7 +159,7 @@ onActivated(() => {
   const time = route.query.t;
   if (time != null && time != uniqueId.value) {
     uniqueId.value = time as string;
-    queryParams.value.pageNum = Number(route.query.pageNum);
+    queryParams.value.page = Number(route.query.page);
     dateRange.value = ['', ''];
     queryFormRef.value?.resetFields();
     getList();

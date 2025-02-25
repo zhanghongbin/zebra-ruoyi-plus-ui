@@ -117,8 +117,8 @@
 
           <pagination
             v-show="total > 0"
-            v-model:page="queryParams.pageNum"
-            v-model:limit="queryParams.pageSize"
+            v-model:page="queryParams.page"
+            v-model:limit="queryParams.size"
             :total="total"
             @pagination="getList"
           />
@@ -212,8 +212,8 @@ const initFormData: PostForm = {
 const data = reactive<PageData<PostForm, PostQuery>>({
   form: { ...initFormData },
   queryParams: {
-    pageNum: 1,
-    pageSize: 10,
+    page: 1,
+    size: 10,
     postCode: '',
     postName: '',
     postCategory: '',
@@ -281,7 +281,7 @@ const reset = () => {
 
 /** 搜索按钮操作 */
 const handleQuery = () => {
-  queryParams.value.pageNum = 1;
+  queryParams.value.page = 1;
   if (queryParams.value.deptId) {
     queryParams.value.belongDeptId = undefined;
   }
@@ -291,7 +291,7 @@ const handleQuery = () => {
 /** 重置按钮操作 */
 const resetQuery = () => {
   queryFormRef.value?.resetFields();
-  queryParams.value.pageNum = 1;
+  queryParams.value.page = 1;
   queryParams.value.deptId = undefined;
   deptTreeRef.value?.setCurrentKey(undefined);
   /** 清空左边部门树选中值 */

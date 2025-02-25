@@ -92,7 +92,7 @@
         </el-table-column>
       </el-table>
 
-      <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total" @pagination="getList" />
+      <pagination v-show="total > 0" v-model:page="queryParams.page" v-model:limit="queryParams.size" :total="total" @pagination="getList" />
     </el-card>
   </div>
 </template>
@@ -135,8 +135,8 @@ const queryFormRef = ref<ElFormInstance>();
 const data = reactive<PageData<LeaveForm, LeaveQuery>>({
   form: {},
   queryParams: {
-    pageNum: 1,
-    pageSize: 10,
+    page: 1,
+    size: 10,
     startLeaveDays: undefined,
     endLeaveDays: undefined
   },

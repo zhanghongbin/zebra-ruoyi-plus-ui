@@ -85,10 +85,6 @@ export const resetUserPwd = (userId: string | number, password: string) => {
   return request({
     url: '/system/user/resetPwd',
     method: 'put',
-    headers: {
-      isEncrypt: true,
-      repeatSubmit: false
-    },
     data: data
   });
 };
