@@ -1,7 +1,7 @@
 export interface OperLogQuery extends PageQuery {
   operIp: string;
-  module: string;
-  operName: string;
+  moduleName: string;
+  nickName: string;
   businessType: number;
   status: number;
   sort: string;
@@ -13,8 +13,8 @@ export interface OperLogVO extends BaseEntity {
   title: string;
   businessType: number;
   operatorType: number;
-  operName: string;
-  module: string;
+  nickName: string;
+  moduleName: string;
   deptName: string;
   operIp: string;
   status: number;
@@ -25,8 +25,8 @@ export interface OperLogForm {
   title: string;
   businessType: number;
   operatorType: number;
-  operName: string;
-  module: string;
+  nickName: string;
+  moduleName: string;
   deptName: string;
   operIp: string;
   status: number;

@@ -7,8 +7,8 @@
             <el-form-item label="登录地址" prop="ipaddr">
               <el-input v-model="queryParams.ipaddr" placeholder="请输入登录地址" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="用户名称" prop="userName">
-              <el-input v-model="queryParams.operName" placeholder="请输入用户名称" clearable @keyup.enter="handleQuery" />
+            <el-form-item label="用户名称" prop="nickName">
+              <el-input v-model="queryParams.nickName" placeholder="请输入用户名称" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item label="状态" prop="status">
               <el-select v-model="queryParams.status" placeholder="登录状态" clearable>
@@ -52,11 +52,11 @@
         :default-sort="defaultSort"
         @sort-change="handleSortChange"
       >
-        <el-table-column type="selection" width="55" align="center" />
+    
         <el-table-column
           label="用户名称"
           align="center"
-          prop="operName"
+          prop="nickName"
           :show-overflow-tooltip="true"
           sortable="custom"
           :sort-orders="['ascending', 'descending']"
@@ -111,7 +111,7 @@ const queryParams = ref<LoginInfoQuery>({
   page: 1,
   size: 10,
   ipaddr: '',
-  operName: '',
+  nickName: '',
   status: 0,
   sort: defaultSort.value.prop,
   order: defaultSort.value.order
@@ -127,22 +127,22 @@ const getList = async () => {
 };
 /** 搜索按钮操作 */
 const handleQuery = () => {
-  queryParams.value.pageNum = 1;
+  queryParams.value.page = 1;
   getList();
 };
 /** 重置按钮操作 */
 const resetQuery = () => {
   dateRange.value = ['', ''];
   queryFormRef.value?.resetFields();
-  queryParams.value.pageNum = 1;
+  queryParams.value.page = 1;
   loginInfoTableRef.value?.sort(defaultSort.value.prop, defaultSort.value.order);
 };
 
 /** 排序触发事件 */
 const handleSortChange = (column: any) => {
   var sortName = column.prop;
-  if(sortName == 'operName'){
-    sortName = 'oper_name';
+  if(sortName == 'nickName'){
+    sortName = 'nick_name';
   }else if(sortName == 'createTime'){
     sortName = 'create_time';
   }

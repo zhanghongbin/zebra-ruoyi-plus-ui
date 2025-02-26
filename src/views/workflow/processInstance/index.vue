@@ -298,7 +298,7 @@ const handleDelete = async (row: any) => {
 };
 const changeTab = async (data: string) => {
   processInstanceList.value = [];
-  queryParams.value.pageNum = 1;
+  queryParams.value.page = 1;
   if ('running' === data) {
     getProcessInstanceRunningList();
   } else {

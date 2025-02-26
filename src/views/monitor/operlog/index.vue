@@ -7,11 +7,11 @@
             <el-form-item label="操作地址" prop="operIp">
               <el-input v-model="queryParams.operIp" placeholder="请输入操作地址" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="系统模块" prop="module">
-              <el-input v-model="queryParams.module" placeholder="请输入系统模块" clearable @keyup.enter="handleQuery" />
+            <el-form-item label="系统模块" prop="moduleName">
+              <el-input v-model="queryParams.moduleName" placeholder="请输入系统模块" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="操作人员" prop="operName">
-              <el-input v-model="queryParams.operName" placeholder="请输入操作人员" clearable @keyup.enter="handleQuery" />
+            <el-form-item label="操作人员" prop="nickName">
+              <el-input v-model="queryParams.nickName" placeholder="请输入操作人员" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item label="类型" >
               <el-select v-model="queryParams.businessType"  placeholder="操作类型"  clearable >
@@ -70,14 +70,13 @@
       <el-table-column
           label="用户名"
           align="center"
-          width="110"
-          prop="operName"
+          prop="nickName"
           :show-overflow-tooltip="true"
           sortable="custom"
           :sort-orders="['descending', 'ascending']"
         />
         <el-table-column label="描述" align="center" prop="title" :show-overflow-tooltip="true" />
-        <el-table-column label="系统模块" align="center" prop="module" :show-overflow-tooltip="true" />
+        <el-table-column label="系统模块" align="center" prop="moduleName" :show-overflow-tooltip="true" />
         
         <el-table-column label="操作类型" align="center" prop="businessType" :formatter="formatBusinessType"
         </el-table-column>
@@ -180,9 +179,9 @@ const dialog = reactive<DialogOption>({
 const data = reactive<PageData<OperLogForm, OperLogQuery>>({
   form: {
     title: '',
-    operName: '',
+    nickName: '',
     operIp: '',
-    module: '',
+    moduleName: '',
     status: 0,
     createTime: ''
   },
@@ -190,8 +189,8 @@ const data = reactive<PageData<OperLogForm, OperLogQuery>>({
     page: 1,
     size: 10,
     operIp: '',
-    module: '',
-    operName: '',
+    moduleName: '',
+    nickName: '',
     status: 0,
     sort: defaultSort.value.prop,
     order: defaultSort.value.order
@@ -215,14 +214,14 @@ const typeFormat = (row: OperLogForm) => {
 };
 /** 搜索按钮操作 */
 const handleQuery = () => {
-  queryParams.value.pageNum = 1;
+  queryParams.value.page = 1;
   getList();
 };
 /** 重置按钮操作 */
 const resetQuery = () => {
   dateRange.value = ['', ''];
   queryFormRef.value?.resetFields();
-  queryParams.value.pageNum = 1;
+  queryParams.value.page = 1;
   operLogTableRef.value?.sort(defaultSort.value.prop, defaultSort.value.order);
 };
 

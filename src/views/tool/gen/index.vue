@@ -182,7 +182,7 @@ const getList = async () => {
 };
 /** 搜索按钮操作 */
 const handleQuery = () => {
-  queryParams.value.pageNum = 1;
+  queryParams.value.page = 1;
   getList();
 };
 /** 生成代码操作 */
@@ -236,7 +236,7 @@ const handleSelectionChange = (selection: TableVO[]) => {
 /** 修改按钮操作 */
 const handleEditTable = (row?: TableVO) => {
   const tableId = row?.tableId || ids.value[0];
-  router.push({ path: '/tool/gen-edit/index/' + tableId, query: { pageNum: queryParams.value.pageNum } });
+  router.push({ path: '/tool/gen-edit/index/' + tableId, query: { page: queryParams.value.page } });
 };
 /** 删除按钮操作 */
 const handleDelete = async (row?: TableVO) => {

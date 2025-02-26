@@ -2,7 +2,7 @@ export interface LoginInfoVO {
   id:  number;
   title: string;
   businessType: number;
-  operName: string;
+  nickName: string;
   status: number;
   operIp: string;
   createTime: string;
@@ -10,7 +10,7 @@ export interface LoginInfoVO {
 
 export interface LoginInfoQuery extends PageQuery {
   ipaddr: string;
-  operName: string;
+  nickName: string;
   status: number;
   sort: string;
   order: string;

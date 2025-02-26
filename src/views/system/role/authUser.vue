@@ -118,7 +118,7 @@ const handleClose = () => {
 };
 /** 搜索按钮操作 */
 const handleQuery = () => {
-  queryParams.pageNum = 1;
+  queryParams.page = 1;
   getList();
 };
 /** 重置按钮操作 */
