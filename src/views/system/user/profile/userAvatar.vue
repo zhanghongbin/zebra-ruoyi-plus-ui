@@ -138,7 +138,8 @@ const uploadImg = async () => {
     formData.append('avatarfile', data, options.fileName);
     const res = await uploadAvatar(formData);
     open.value = false;
-    options.img = res.data.imgUrl;
+    options.img = import.meta.env.VITE_STORAGE_PATH + res.data.imgUrl;
+    console.log(options.img);
     userStore.setAvatar(options.img);
     proxy?.$modal.msgSuccess('修改成功');
     visible.value = false;
