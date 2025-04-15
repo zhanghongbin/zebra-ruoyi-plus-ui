@@ -36,7 +36,7 @@ export const initWebSocket = (url: any) => {
   }
   socketUrl = url;
   // 初始化 websocket
-  websocket = new WebSocket(url + '?Authorization=Bearer ' + getToken() + '&clientid=' + import.meta.env.VITE_APP_CLIENT_ID);
+  websocket = new WebSocket(url + '?Authorization=Bearer ' + getToken() + '&clientId=' + import.meta.env.VITE_APP_CLIENT_ID);
   websocketonopen();
   websocketonmessage();
   websocketonerror();
@@ -81,11 +81,7 @@ export const sendSocketHeart = () => {
     // 如果连接正常则发送心跳
     if (websocket.readyState == 1) {
       // if (socketHeart <= 30) {
-      websocket.send(
-        JSON.stringify({
-          type: 'ping'
-        })
-      );
+      websocket.send("ping");
       socketHeart = socketHeart + 1;
     } else {
       // 重连
@@ -120,20 +116,21 @@ export const websocketonmessage = () => {
     if (e.data.indexOf('heartbeat') > 0) {
       resetHeart();
     }
-    if (e.data.indexOf('ping') > 0) {
+    if (e.data == "pong") {
       return;
     }
+    var result = JSON.parse(e.data);
     useNoticeStore().addNotice({
-      message: e.data,
+      message: result.content,
       read: false,
       time: new Date().toLocaleString()
     });
     ElNotification({
       title: '消息',
-      message: e.data,
+      message: result.content,
       type: 'success',
       duration: 3000
     });
-    return e.data;
+    return result.content;
   };
 };
