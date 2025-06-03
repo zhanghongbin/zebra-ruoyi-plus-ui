@@ -1,11 +1,11 @@
 export interface OssVO extends BaseEntity {
-  ossId: string | number;
+  id: string | number;
   fileName: string;
   originalName: string;
   fileSuffix: string;
   url: string;
   createByName: string;
-  service: string;
+  // service: string;
 }
 
 export interface OssQuery extends PageQuery {
