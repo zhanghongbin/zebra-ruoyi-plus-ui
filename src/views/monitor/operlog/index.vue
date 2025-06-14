@@ -253,7 +253,7 @@ const handleView = (row: OperLogVO) => {
 /** 导出按钮操作 */
 const handleExport = () => {
   proxy?.download(
-    'log/export/oper',
+    'system/log/export/oper',
     {
       ...queryParams.value
     },

@@ -5,7 +5,7 @@ import { AxiosPromise } from 'axios';
 // 查询操作日志列表
 export function list(query: OperLogQuery): AxiosPromise<OperLogVO[]> {
   return request({
-    url: '/log/list/oper',
+    url: '/system/log/list/oper',
     method: 'get',
     params: query
   });

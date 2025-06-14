@@ -161,7 +161,7 @@ const handleSortChange = (column: any) => {
 /** 导出按钮操作 */
 const handleExport = () => {
   proxy?.download(
-    'log/export/login',
+    'system/log/export/login',
     {
       ...queryParams.value
     },

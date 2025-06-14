@@ -5,7 +5,7 @@ import { AxiosPromise } from 'axios';
 // 查询OSS对象存储列表
 export function listOss(query: OssQuery): AxiosPromise<OssVO[]> {
   return request({
-    url: '/storage/list',
+    url: '/storage/resource/list',
     method: 'get',
     params: query
   });
@@ -22,7 +22,7 @@ export function listByIds(ossId: string | number): AxiosPromise<OssVO[]> {
 // 删除OSS对象存储
 export function delOss(ossId: string | number | Array<string | number>) {
   return request({
-    url: '/storage?ids=' + ossId,
+    url: '/storage/resource?ids=' + ossId,
     method: 'delete'
   });
 }
