@@ -148,9 +148,9 @@ const handleUploadError = () => {
 const handleUploadSuccess = (res: any, file: UploadFile) => {
   if (res.code === 0) {
     uploadList.value.push({
-      name: res.data.fileName,
-      url: res.data.url,
-      ossId: res.data.ossId
+      name: res.data[0].fileName,
+      url: res.data[0].url,
+      ossId: res.data[0].ossId
     });
     uploadedSuccessfully();
   } else {
