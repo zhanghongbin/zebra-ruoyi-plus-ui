@@ -27,12 +27,9 @@ export interface OssConfigForm {
   accessKey: string;
   secretKey: string;
   bucketName: string;
-  prefix: string;
   endpoint: string;
   domain: string;
-  isHttps: string;
   accessPolicy: string;
-  region: string;
   status: boolean;
   remark: string;
 }

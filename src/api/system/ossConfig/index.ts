@@ -40,7 +40,7 @@ export function updateOssConfig(data: OssConfigForm) {
 // 删除对象存储配置
 export function delOssConfig(ossConfigId: string | number | Array<string | number>) {
   return request({
-    url: '/storage/oss/config' + ossConfigId,
+    url: '/storage/oss/config/' + ossConfigId,
     method: 'delete'
   });
 }
