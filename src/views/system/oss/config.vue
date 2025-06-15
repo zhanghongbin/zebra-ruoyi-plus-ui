@@ -12,8 +12,8 @@
             </el-form-item>
             <el-form-item label="是否默认" prop="status">
               <el-select v-model="queryParams.status" placeholder="请选择状态" clearable>
-                <el-option key="0" label="是" value="0" />
-                <el-option key="1" label="否" value="1" />
+                <el-option  label="是" value="true" />
+                <el-option  label="否" value="false" />
               </el-select>
             </el-form-item>
             <el-form-item>
@@ -52,8 +52,7 @@
         <el-table-column v-if="columns[2].visible" label="访问站点" align="center" prop="endpoint" width="200" />
         <el-table-column v-if="columns[3].visible" label="自定义域名" align="center" prop="domain" width="200" />
         <el-table-column v-if="columns[4].visible" label="桶名称" align="center" prop="bucketName" />
-        <el-table-column v-if="columns[5].visible" label="前缀" align="center" prop="prefix" />
-        <el-table-column v-if="columns[6].visible" label="域" align="center" prop="region" />
+
         <el-table-column v-if="columns[7].visible" label="桶权限类型" align="center" prop="accessPolicy">
           <template #default="scope">
             <el-tag v-if="scope.row.accessPolicy === '0'" type="warning">private</el-tag>
@@ -63,7 +62,7 @@
         </el-table-column>
         <el-table-column v-if="columns[8].visible" label="是否默认" align="center" prop="status">
           <template #default="scope">
-            <el-switch v-model="scope.row.status" active-value="0" inactive-value="1" @change="handleStatusChange(scope.row)"></el-switch>
+            <el-switch v-model="scope.row.status"   @change="handleStatusChange(scope.row)"></el-switch>
           </template>
         </el-table-column>
         <el-table-column label="操作" fixed="right" align="center" width="150" class-name="small-padding">
@@ -101,14 +100,7 @@
         <el-form-item label="桶名称" prop="bucketName">
           <el-input v-model="form.bucketName" placeholder="请输入桶名称" />
         </el-form-item>
-        <el-form-item label="前缀" prop="prefix">
-          <el-input v-model="form.prefix" placeholder="请输入前缀" />
-        </el-form-item>
-        <el-form-item label="是否HTTPS">
-          <el-radio-group v-model="form.isHttps">
-            <el-radio v-for="dict in sys_yes_no" :key="dict.value" :value="dict.value">{{ dict.label }}</el-radio>
-          </el-radio-group>
-        </el-form-item>
+  
         <el-form-item label="桶权限类型">
           <el-radio-group v-model="form.accessPolicy">
             <el-radio value="0">private</el-radio>
@@ -116,9 +108,7 @@
             <el-radio value="2">custom</el-radio>
           </el-radio-group>
         </el-form-item>
-        <el-form-item label="域" prop="region">
-          <el-input v-model="form.region" placeholder="请输入域" />
-        </el-form-item>
+     
         <el-form-item label="备注" prop="remark">
           <el-input v-model="form.remark" type="textarea" placeholder="请输入内容" />
         </el-form-item>
@@ -182,7 +172,7 @@ const initFormData: OssConfigForm = {
   isHttps: 'N',
   accessPolicy: '1',
   region: '',
-  status: '1',
+  status: null,
   remark: ''
 };
 const data = reactive<PageData<OssConfigForm, OssConfigQuery>>({
@@ -193,7 +183,7 @@ const data = reactive<PageData<OssConfigForm, OssConfigQuery>>({
     size: 10,
     configKey: '',
     bucketName: '',
-    status: ''
+    status: null
   },
   rules: {
     configKey: [{ required: true, message: 'configKey不能为空', trigger: 'blur' }],
@@ -243,8 +233,8 @@ const { queryParams, form, rules } = toRefs(data);
 const getList = async () => {
   loading.value = true;
   const res = await listOssConfig(queryParams.value);
-  ossConfigList.value = res.rows;
-  total.value = res.total;
+  ossConfigList.value = res.data.rows;
+  total.value = res.data.total;
   loading.value = false;
 };
 /** 取消按钮 */
@@ -306,7 +296,7 @@ const submitForm = () => {
 };
 /** 状态修改  */
 const handleStatusChange = async (row: OssConfigVO) => {
-  let text = row.status === '0' ? '启用' : '停用';
+  let text = row.status === true ? '启用' : '停用';
   try {
     await proxy?.$modal.confirm('确认要"' + text + '""' + row.configKey + '"配置吗?');
     await changeOssConfigStatus(row.ossConfigId, row.status, row.configKey);
@@ -315,7 +305,7 @@ const handleStatusChange = async (row: OssConfigVO) => {
   } catch {
     return;
   } finally {
-    row.status = row.status === '0' ? '1' : '0';
+    row.status = row.status === true ? true : false;
   }
 };
 /** 删除按钮操作 */

@@ -9,7 +9,7 @@ export interface OssConfigVO extends BaseEntity {
   domain: string;
   isHttps: string;
   region: string;
-  status: string;
+  status: boolean;
   ext1: string;
   remark: string;
   accessPolicy: string;
@@ -18,7 +18,7 @@ export interface OssConfigVO extends BaseEntity {
 export interface OssConfigQuery extends PageQuery {
   configKey: string;
   bucketName: string;
-  status: string;
+  status: boolean;
 }
 
 export interface OssConfigForm {
@@ -33,6 +33,6 @@ export interface OssConfigForm {
   isHttps: string;
   accessPolicy: string;
   region: string;
-  status: string;
+  status: boolean;
   remark: string;
 }

@@ -5,7 +5,7 @@ import { AxiosPromise } from 'axios';
 // 查询对象存储配置列表
 export function listOssConfig(query: OssConfigQuery): AxiosPromise<OssConfigVO[]> {
   return request({
-    url: '/resource/oss/config/list',
+    url: '/storage/oss/config/list',
     method: 'get',
     params: query
   });
@@ -14,7 +14,7 @@ export function listOssConfig(query: OssConfigQuery): AxiosPromise<OssConfigVO[]
 // 查询对象存储配置详细
 export function getOssConfig(ossConfigId: string | number): AxiosPromise<OssConfigVO> {
   return request({
-    url: '/resource/oss/config/' + ossConfigId,
+    url: '/storage/oss/config/' + ossConfigId,
     method: 'get'
   });
 }
@@ -22,7 +22,7 @@ export function getOssConfig(ossConfigId: string | number): AxiosPromise<OssConf
 // 新增对象存储配置
 export function addOssConfig(data: OssConfigForm) {
   return request({
-    url: '/resource/oss/config',
+    url: '/storage/oss/config',
     method: 'post',
     data: data
   });
@@ -31,7 +31,7 @@ export function addOssConfig(data: OssConfigForm) {
 // 修改对象存储配置
 export function updateOssConfig(data: OssConfigForm) {
   return request({
-    url: '/resource/oss/config',
+    url: '/storage/oss/config',
     method: 'put',
     data: data
   });
@@ -40,20 +40,20 @@ export function updateOssConfig(data: OssConfigForm) {
 // 删除对象存储配置
 export function delOssConfig(ossConfigId: string | number | Array<string | number>) {
   return request({
-    url: '/resource/oss/config/' + ossConfigId,
+    url: '/storage/oss/config' + ossConfigId,
     method: 'delete'
   });
 }
 
 // 对象存储状态修改
-export function changeOssConfigStatus(ossConfigId: string | number, status: string, configKey: string) {
+export function changeOssConfigStatus(ossConfigId: string | number, status: boolean, configKey: string) {
   const data = {
     ossConfigId,
     status,
     configKey
   };
   return request({
-    url: '/resource/oss/config/changeStatus',
+    url: '/storage/oss/config/changeStatus',
     method: 'put',
     data: data
   });
