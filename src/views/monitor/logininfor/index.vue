@@ -186,7 +186,7 @@ const formatBusinessType =  (row) => {
     return '导入';
   }else if(row.businessType == 7){
     return '登录';
-  }else if(row.businessType == 1){
+  }else if(row.businessType == 8){
     return '退出';
   }
    

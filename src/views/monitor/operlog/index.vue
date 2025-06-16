@@ -93,13 +93,13 @@
           </template>
         </el-table-column>
         
-        <!-- <el-table-column label="操作" fixed="right" align="center" class-name="small-padding fixed-width">
+        <el-table-column label="操作" fixed="right" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip content="详细" placement="top">
-              <el-button v-hasPermi="['monitor:operlog:query']" link type="primary" icon="View" @click="handleView(scope.row)"> </el-button>
+            <el-tooltip content="审计详情" placement="top">
+              <el-button v-hasPermi="['monitor:auditlog:list']" link type="primary" icon="View" @click="handleView(scope.row)"> </el-button>
             </el-tooltip>
           </template>
-        </el-table-column> -->
+        </el-table-column>
       </el-table>
 
       <pagination v-show="total > 0" v-model:page="queryParams.page" v-model:limit="queryParams.size" :total="total" @pagination="getList" />
@@ -243,10 +243,11 @@ const handleSortChange = (column: any) => {
   queryParams.value.order = orderName;
   getList();
 };
+const router = useRouter();
 /** 详细按钮操作 */
 const handleView = (row: OperLogVO) => {
-  dialog.visible = true;
-  form.value = row;
+  const id = row.id;
+   router.push('/monitor/auditlog/list/'+id);
 };
 
 

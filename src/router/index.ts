@@ -149,6 +149,22 @@ export const dynamicRoutes: RouteRecordRaw[] = [
       }
     ]
   },
+
+  {
+    path: '/monitor/auditlog',
+    component: Layout,
+    hidden: true,
+    permissions: ['monitor:auditlog:list'],
+    children: [
+      {
+       path: 'list/:logId(.+)',
+        component: () => import('@/views/monitor/auditlog/index.vue'),
+        name: 'AuditLog',
+        meta: { title: '审计日志', activeMenu: '/monitor/operlog', icon: '' }
+      }
+    ]
+  },
+
   {
     path: '/tool/gen-edit',
     component: Layout,
