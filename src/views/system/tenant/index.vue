@@ -53,20 +53,24 @@
         <el-table-column v-if="false" label="id" align="center" prop="id" />
         <!-- <el-table-column label="租户编号" align="center" prop="tenantCode" /> -->
         <el-table-column label="联系人" align="center" prop="contactUserName" />
+        <el-table-column label="联系人" align="center" prop="contactUserName" />
         <el-table-column label="联系电话" align="center" prop="contactPhone" />
         <el-table-column label="企业名称" align="center" prop="companyName" />
         <!-- <el-table-column label="社会信用代码" align="center" prop="licenseNumber" /> -->
-        <el-table-column label="租户状态" align="center" prop="status">
-          <template #default="scope">
+        <el-table-column   label="租户状态" align="center" prop="status">
+          <template #default="scope" >
             <el-switch v-model="scope.row.status" :active-value="0" :inactive-value="1" @change="handleStatusChange(scope.row)"></el-switch>
           </template>
         </el-table-column>
         <el-table-column width="150" label="操作" align="center" fixed="right" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip content="修改" placement="top">
+            <el-tooltip v-if="scope.row.id !== '1'" content="修改" placement="top">
               <el-button v-hasPermi="['system:tenant:edit']" link type="primary" icon="Edit" @click="handleUpdate(scope.row)"></el-button>
             </el-tooltip>
-            <el-tooltip content="删除" placement="top">
+              <el-tooltip v-if="scope.row.id !== '1'"  content="重置密码" placement="top">
+                  <el-button v-hasPermi="['system:tenant:resetPwd']" link type="primary" icon="Key" @click="handleResetPwd(scope.row.id)"></el-button>
+                </el-tooltip>
+            <el-tooltip v-if="scope.row.id !== '1'"  content="删除" placement="top">
               <el-button v-hasPermi="['system:tenant:remove']" link type="primary" icon="Delete" @click="handleDelete(scope.row)"></el-button>
             </el-tooltip>
           </template>
@@ -202,6 +206,11 @@ const getList = async () => {
   loading.value = false;
 };
 
+/** 重置密码按钮操作 */
+const handleResetPwd = async (id: string) => {
+
+};
+
 // 租户套餐状态修改
 const handleStatusChange = async (row: TenantVO) => {
  
@@ -211,7 +220,7 @@ const handleStatusChange = async (row: TenantVO) => {
     await changeTenantStatus(row.id,row.status);
     proxy?.$modal.msgSuccess(text + '成功');
   } catch {
-    //row.status = row.status === 0 ? 0 : 1;
+    row.status = row.status === 0 ? 1 : 0;
   }
 };
 

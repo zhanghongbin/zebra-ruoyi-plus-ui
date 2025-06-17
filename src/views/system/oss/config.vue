@@ -62,7 +62,7 @@
         </el-table-column>
         <el-table-column v-if="columns[8].visible" label="是否默认" align="center" prop="status">
           <template #default="scope">
-            <el-switch v-model="scope.row.status"   @change="handleStatusChange(scope.row)"></el-switch>
+            <el-switch v-model="scope.row.status" :active-value="true" :inactive-value="false"  @change="handleStatusChange(scope.row)"></el-switch>
           </template>
         </el-table-column>
         <el-table-column label="操作" fixed="right" align="center" width="150" class-name="small-padding">
@@ -300,10 +300,8 @@ const handleStatusChange = async (row: OssConfigVO) => {
     await getList();
     proxy?.$modal.msgSuccess(text + '成功');
   } catch {
-    return;
-  } finally {
-    row.status = row.status === true ? true : false;
-  }
+    row.status = row.status === true ? false : true;
+  } 
 };
 /** 删除按钮操作 */
 const handleDelete = async (row?: OssConfigVO) => {
