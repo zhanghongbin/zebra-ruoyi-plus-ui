@@ -4,9 +4,9 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-            <el-form-item label="租户编号" prop="tenantCode">
+            <!-- <el-form-item label="租户编号" prop="tenantCode">
               <el-input v-model="queryParams.tenantCode" placeholder="请输入租户编号" clearable @keyup.enter="handleQuery" />
-            </el-form-item>
+            </el-form-item> -->
             <el-form-item label="联系人" prop="contactUserName">
               <el-input v-model="queryParams.contactUserName" placeholder="请输入联系人" clearable @keyup.enter="handleQuery" />
             </el-form-item>
@@ -51,11 +51,11 @@
       <el-table v-loading="loading" :data="tenantList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
         <el-table-column v-if="false" label="id" align="center" prop="id" />
-        <el-table-column label="租户编号" align="center" prop="tenantCode" />
+        <!-- <el-table-column label="租户编号" align="center" prop="tenantCode" /> -->
         <el-table-column label="联系人" align="center" prop="contactUserName" />
         <el-table-column label="联系电话" align="center" prop="contactPhone" />
         <el-table-column label="企业名称" align="center" prop="companyName" />
-        <el-table-column label="社会信用代码" align="center" prop="licenseNumber" />
+        <!-- <el-table-column label="社会信用代码" align="center" prop="licenseNumber" /> -->
         <el-table-column label="租户状态" align="center" prop="status">
           <template #default="scope">
             <el-switch v-model="scope.row.status" :active-value="0" :inactive-value="1" @change="handleStatusChange(scope.row)"></el-switch>
@@ -92,20 +92,21 @@
         <el-form-item v-if="!form.id" label="用户密码" prop="password">
           <el-input v-model="form.password" type="password" placeholder="请输入系统用户密码" maxlength="20" />
         </el-form-item>
-        <el-form-item label="绑定域名" prop="domain">
-          <el-input v-model="form.domain" placeholder="请输入绑定域名" />
-        </el-form-item>
-        <el-form-item label="企业地址" prop="address">
-          <el-input v-model="form.address" placeholder="请输入企业地址" />
-        </el-form-item>
-        <el-form-item label="企业代码" prop="licenseNumber">
-          <el-input v-model="form.licenseNumber" placeholder="请输入统一社会信用代码" />
-        </el-form-item>
-        <el-form-item label="企业简介" prop="intro">
-          <el-input v-model="form.intro" type="textarea" placeholder="请输入企业简介" />
-        </el-form-item>
         <el-form-item label="备注" prop="remark">
           <el-input v-model="form.remark" placeholder="请输入备注" />
+        </el-form-item>
+         <el-form-item label="关联菜单">
+          <el-checkbox v-model="menuExpand" @change="handleCheckedTreeExpand($event, 'menu')">展开/折叠</el-checkbox>
+          <el-checkbox v-model="menuNodeAll" @change="handleCheckedTreeNodeAll($event, 'menu')">全选/全不选 </el-checkbox>
+          <el-tree
+            ref="menuTreeRef"
+            class="tree-border"
+            :data="menuOptions"
+            show-checkbox
+            node-key="id"
+            empty-text="加载中，请稍候"
+            :props="{ label: 'label', children: 'children' }"
+          ></el-tree>
         </el-form-item>
       </el-form>
       <template #footer>
@@ -121,6 +122,8 @@
 <script setup name="Tenant" lang="ts">
 import { listTenant, getTenant, delTenant, addTenant, updateTenant, changeTenantStatus } from '@/api/system/tenant';
 import { TenantForm, TenantQuery, TenantVO } from '@/api/system/tenant/types';
+import { MenuTreeOption } from '@/api/system/menu/types';
+import { treeselect as menuTreeselect, tenantPackageMenuTreeselect } from '@/api/system/menu';
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 const tenantList = ref<TenantVO[]>([]);
 const buttonLoading = ref(false);
@@ -130,6 +133,11 @@ const ids = ref<Array<string | number>>([]);
 const single = ref(true);
 const multiple = ref(true);
 const total = ref(0);
+
+const menuExpand = ref(false);
+const menuNodeAll = ref(false);
+const menuOptions = ref<MenuTreeOption[]>([]);
+const menuTreeRef = ref<ElTreeInstance>();
 
 const queryFormRef = ref<ElFormInstance>();
 const tenantFormRef = ref<ElFormInstance>();
@@ -152,7 +160,8 @@ const initFormData: TenantForm = {
   address: '',
   intro: '',
   remark: '',
-  status: 0
+  status: 0,
+  menuIds:''
 };
 const data = reactive<PageData<TenantForm, TenantQuery>>({
   form: { ...initFormData },
@@ -166,7 +175,7 @@ const data = reactive<PageData<TenantForm, TenantQuery>>({
   },
   rules: {
     id: [{ required: true, message: 'id不能为空', trigger: 'blur' }],
-    tenantCode: [{ required: true, message: '租户编号不能为空', trigger: 'blur' }],
+    // tenantCode: [{ required: true, message: '租户编号不能为空', trigger: 'blur' }],
     contactUserName: [{ required: true, message: '联系人不能为空', trigger: 'blur' }],
     contactPhone: [{ required: true, message: '联系电话不能为空', trigger: 'blur' }],
     companyName: [{ required: true, message: '企业名称不能为空', trigger: 'blur' }],
@@ -214,9 +223,55 @@ const cancel = () => {
 
 // 表单重置
 const reset = () => {
+  menuExpand.value = false;
+  menuNodeAll.value = false;
   form.value = { ...initFormData };
   tenantFormRef.value?.resetFields();
 };
+
+/** 查询菜单树结构 */
+const getMenuTreeselect = async () => {
+  const { data } = await menuTreeselect();
+  menuOptions.value = data;
+};
+
+// 所有菜单节点数据
+const getMenuAllCheckedKeys = (): any => {
+  // 目前被选中的菜单节点
+  let checkedKeys = menuTreeRef.value?.getCheckedKeys();
+  // 半选中的菜单节点
+  let halfCheckedKeys = menuTreeRef.value?.getHalfCheckedKeys();
+  if (halfCheckedKeys) {
+    checkedKeys?.unshift.apply(checkedKeys, halfCheckedKeys);
+  }
+  return checkedKeys;
+};
+/** 根据租户套餐ID查询菜单树结构 */
+const getPackageMenuTreeselect = async (packageId: string | number) => {
+  const res = await tenantPackageMenuTreeselect(packageId);
+  menuOptions.value = res.data.menus;
+  return Promise.resolve(res);
+};
+
+// 树权限（展开/折叠）
+const handleCheckedTreeExpand = (value: CheckboxValueType, type: string) => {
+  if (type == 'menu') {
+    let treeList = menuOptions.value;
+    for (let i = 0; i < treeList.length; i++) {
+      if (menuTreeRef.value) {
+        menuTreeRef.value.store.nodesMap[treeList[i].id].expanded = value as boolean;
+      }
+    }
+  }
+};
+
+// 树权限（全选/全不选）
+const handleCheckedTreeNodeAll = (value: CheckboxValueType, type: string) => {
+  if (type == 'menu') {
+    menuTreeRef.value?.setCheckedNodes(value ? (menuOptions.value as any) : []);
+  }
+};
+
 
 /** 搜索按钮操作 */
 const handleQuery = () => {
@@ -240,6 +295,7 @@ const handleSelectionChange = (selection: TenantVO[]) => {
 /** 新增按钮操作 */
 const handleAdd = () => {
   reset();
+  getMenuTreeselect();
   dialog.visible = true;
   dialog.title = '添加租户';
 };
@@ -249,6 +305,13 @@ const handleUpdate = async (row?: TenantVO) => {
   reset();
   const _id = row?.id || ids.value[0];
   const res = await getTenant(_id);
+  const resTree = await getPackageMenuTreeselect(_id);
+
+  resTree.data.checkedKeys.forEach((v) => {
+    nextTick(() => {
+      menuTreeRef.value?.setChecked(v, true, false);
+    });
+  });
   Object.assign(form.value, res.data);
   dialog.visible = true;
   dialog.title = '修改租户';
@@ -259,6 +322,7 @@ const submitForm = () => {
   tenantFormRef.value?.validate(async (valid: boolean) => {
     if (valid) {
       buttonLoading.value = true;
+      form.value.menuIds = getMenuAllCheckedKeys();
       if (form.value.id) {
         await updateTenant(form.value).finally(() => (buttonLoading.value = false));
       } else {

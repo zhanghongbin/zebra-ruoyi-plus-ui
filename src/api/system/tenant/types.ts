@@ -15,11 +15,8 @@ export interface TenantVO extends BaseEntity {
 
 export interface TenantQuery extends PageQuery {
   id: string | number;
-
   contactUserName: string;
-
   contactPhone: string;
-
   companyName: string;
 }
 
@@ -37,4 +34,5 @@ export interface TenantForm {
   intro: string;
   remark: string;
   status: number;
+  menuIds:string;
 }
