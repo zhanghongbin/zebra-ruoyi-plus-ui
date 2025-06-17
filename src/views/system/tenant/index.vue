@@ -67,9 +67,9 @@
             <el-tooltip v-if="scope.row.id !== '1'" content="修改" placement="top">
               <el-button v-hasPermi="['system:tenant:edit']" link type="primary" icon="Edit" @click="handleUpdate(scope.row)"></el-button>
             </el-tooltip>
-              <el-tooltip v-if="scope.row.id !== '1'"  content="重置密码" placement="top">
-                  <el-button v-hasPermi="['system:tenant:resetPwd']" link type="primary" icon="Key" @click="handleResetPwd(scope.row.id)"></el-button>
-                </el-tooltip>
+              <!-- <el-tooltip v-if="scope.row.id !== '1'"  content="修改用户名密码" placement="top">
+                  <el-button v-hasPermi="['system:user:resetAdminUserPwd']" link type="primary" icon="Key" @click="handleResetPwd(scope.row.id)"></el-button>
+              </el-tooltip> -->
             <el-tooltip v-if="scope.row.id !== '1'"  content="删除" placement="top">
               <el-button v-hasPermi="['system:tenant:remove']" link type="primary" icon="Delete" @click="handleDelete(scope.row)"></el-button>
             </el-tooltip>
