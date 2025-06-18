@@ -52,10 +52,10 @@
         <el-table-column type="selection" width="55" align="center" />
         <el-table-column v-if="false" label="id" align="center" prop="id" />
         <!-- <el-table-column label="租户编号" align="center" prop="tenantCode" /> -->
-        <el-table-column label="联系人" align="center" prop="contactUserName" />
+        <el-table-column label="企业名称" align="center" prop="companyName" />
         <el-table-column label="联系人" align="center" prop="contactUserName" />
         <el-table-column label="联系电话" align="center" prop="contactPhone" />
-        <el-table-column label="企业名称" align="center" prop="companyName" />
+      
         <!-- <el-table-column label="社会信用代码" align="center" prop="licenseNumber" /> -->
         <el-table-column   label="租户状态" align="center" prop="status">
           <template #default="scope" >
