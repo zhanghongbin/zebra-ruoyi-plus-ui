@@ -280,7 +280,7 @@ const handleStatusChange = async (row: ClientVO) => {
     await changeStatus(row.clientId, row.status);
     proxy?.$modal.msgSuccess(text + '成功');
   } catch (err) {
-    //row.status = row.status === 0 ? 1 : 0;
+    row.status = row.status === 0 ? 1 : 0;
   }
 };
 
