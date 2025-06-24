@@ -46,7 +46,7 @@ export function delOssConfig(ossConfigId: string | number | Array<string | numbe
 }
 
 // 对象存储状态修改
-export function changeOssConfigStatus(ossConfigId: string | number, status: boolean, configKey: string) {
+export function changeOssConfigStatus(ossConfigId: string | number, status: number, configKey: string) {
   const data = {
     ossConfigId,
     status,

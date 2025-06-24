@@ -12,8 +12,8 @@
             </el-form-item>
             <el-form-item label="是否默认" prop="status">
               <el-select v-model="queryParams.status" placeholder="请选择状态" clearable>
-                <el-option  label="是" value="true" />
-                <el-option  label="否" value="false" />
+                <el-option  label="是" value="0" />
+                <el-option  label="否" value="1" />
               </el-select>
             </el-form-item>
             <el-form-item>
@@ -62,7 +62,7 @@
         </el-table-column>
         <el-table-column v-if="columns[8].visible" label="是否默认" align="center" prop="status">
           <template #default="scope">
-            <el-switch v-model="scope.row.status" :active-value="true" :inactive-value="false"  @change="handleStatusChange(scope.row)"></el-switch>
+            <el-switch v-model="scope.row.status" :active-value="0" :inactive-value="1"  @change="handleStatusChange(scope.row)"></el-switch>
           </template>
         </el-table-column>
         <el-table-column label="操作" fixed="right" align="center" width="150" class-name="small-padding">
@@ -293,14 +293,14 @@ const submitForm = () => {
 };
 /** 状态修改  */
 const handleStatusChange = async (row: OssConfigVO) => {
-  let text = row.status === true ? '启用' : '停用';
+  let text = row.status === 0 ? '启用' : '停用';
   try {
     await proxy?.$modal.confirm('确认要"' + text + '""' + row.configKey + '"配置吗?');
     await changeOssConfigStatus(row.ossConfigId, row.status, row.configKey);
     await getList();
     proxy?.$modal.msgSuccess(text + '成功');
   } catch {
-    row.status = row.status === true ? false : true;
+    row.status = row.status === 0 ? 1 : 0;
   } 
 };
 /** 删除按钮操作 */
