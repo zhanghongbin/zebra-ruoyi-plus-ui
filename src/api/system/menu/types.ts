@@ -22,7 +22,7 @@ export interface RoleMenuTree {
 export interface MenuQuery {
   keywords?: string;
   menuName?: string;
-  status?: string;
+  status?: number;
 }
 
 /**
@@ -41,8 +41,8 @@ export interface MenuVO extends BaseEntity {
   isFrame: string;
   isCache: string;
   menuType: MenuTypeEnum;
-  visible: string;
-  status: string;
+  visible: number;
+  status: number;
   icon: string;
   remark: string;
 }
@@ -60,8 +60,8 @@ export interface MenuForm {
   isFrame?: string;
   isCache?: string;
   menuType?: MenuTypeEnum;
-  visible?: string;
-  status?: string;
+  visible?: number;
+  status?: number;
   icon?: string;
   remark?: string;
   query?: string;

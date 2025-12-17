@@ -225,7 +225,7 @@
                 </span>
               </template>
               <el-radio-group v-model="form.visible">
-                <el-radio v-for="dict in sys_show_hide" :key="dict.value" :label="dict.value">{{ dict.label }} </el-radio>
+                <el-radio v-for="dict in sys_show_hide" :key="dict.value" :value="dict.value*1">{{ dict.label }} </el-radio>
               </el-radio-group>
             </el-form-item>
           </el-col>
@@ -242,7 +242,7 @@
                 </span>
               </template>
               <el-radio-group v-model="form.status">
-                <el-radio v-for="dict in sys_normal_disable" :key="dict.value" :label="dict.value">
+                <el-radio v-for="dict in sys_normal_disable" :key="dict.value" :value="dict.value*1">
                   {{ dict.label }}
                 </el-radio>
               </el-radio-group>
@@ -297,8 +297,8 @@ const initFormData = {
   orderNum: 1,
   isFrame: '1',
   isCache: '0',
-  visible: '0',
-  status: '0'
+  visible: 0,
+  status: 0
 };
 const data = reactive<PageData<MenuForm, MenuQuery>>({
   form: { ...initFormData },
