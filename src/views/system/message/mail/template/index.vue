@@ -65,7 +65,7 @@
               <el-button v-hasPermi="['message:mailTemplate:edit']" link type="primary" icon="Edit" @click="handleUpdate(scope.row)"></el-button>
             </el-tooltip>
              <el-tooltip content="测试" placement="top">
-              <el-button v-hasPermi="['message:mailTemplate:send']" link type="primary" icon="message" @click="handleTest(scope.row)"></el-button>
+              <el-button :disabled="scope.row.status === 1" v-hasPermi="['message:mailTemplate:send']" link type="primary" icon="message" @click="handleTest(scope.row)"></el-button>
             </el-tooltip>
             <el-tooltip content="删除" placement="top">
               <el-button v-hasPermi="['message:mailTemplate:remove']" link type="primary" icon="Delete" @click="handleDelete(scope.row)"></el-button>
