@@ -90,6 +90,23 @@ export const resetUserPwd = (userId: string | number, password: string) => {
 };
 
 /**
+ * 用户密码重置
+ * @param userId 用户ID
+ * @param password 密码
+ */
+export const resetAdminPwd = (tenantId: string, password: string) => {
+  const data = {
+    tenantId,
+    password
+  };
+  return request({
+    url: '/system/user/resetTenantAdminPwd',
+    method: 'put',
+    params: data
+  });
+};
+
+/**
  * 用户状态修改
  * @param userId 用户ID
  * @param status 用户状态

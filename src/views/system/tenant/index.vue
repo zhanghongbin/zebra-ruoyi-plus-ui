@@ -61,9 +61,8 @@
         <el-table-column label="企业名称" align="center" prop="companyName" />
         <el-table-column label="联系人" align="center" prop="contactUserName" />
         <el-table-column label="联系电话" align="center" prop="contactPhone" />
-      
         <!-- <el-table-column label="社会信用代码" align="center" prop="licenseNumber" /> -->
-        <el-table-column   label="租户状态" align="center" prop="status">
+        <el-table-column label="租户状态" align="center" prop="status">
           <template #default="scope" >
             <el-switch v-model="scope.row.status" :active-value="0" :inactive-value="1" @change="handleStatusChange(scope.row)"></el-switch>
           </template>
@@ -73,16 +72,17 @@
             <el-tooltip v-if="scope.row.id !== '1'" content="修改" placement="top">
               <el-button v-hasPermi="['system:tenant:edit']" link type="primary" icon="Edit" @click="handleUpdate(scope.row)"></el-button>
             </el-tooltip>
-              <!-- <el-tooltip v-if="scope.row.id !== '1'"  content="修改用户名密码" placement="top">
-                  <el-button v-hasPermi="['system:user:resetAdminUserPwd']" link type="primary" icon="Key" @click="handleResetPwd(scope.row.id)"></el-button>
-              </el-tooltip> -->
+            <el-tooltip v-if="scope.row.id !== '1'" content="重置密码" placement="top">
+              <el-button link type="primary" icon="Key" @click="handleResetPwd(scope.row)"></el-button>
+            </el-tooltip>
+
             <el-tooltip v-if="scope.row.id !== '1'"  content="删除" placement="top">
               <el-button v-hasPermi="['system:tenant:remove']" link type="primary" icon="Delete" @click="handleDelete(scope.row)"></el-button>
             </el-tooltip>
           </template>
         </el-table-column>
       </el-table>
-      <pagination v-show="total > 0" v-model:page="queryParams.page" v-model:limit="queryParams.size" :total="total" @change="getList" />
+      <pagination v-show="total > 0" v-model:page="queryParams.page" v-model:limit="queryParams.size" :total="total" @pagination="getList" />
     </el-card>
     <!-- 添加或修改租户对话框 -->
     <el-dialog v-model="dialog.visible" :title="dialog.title" width="500px" append-to-body>
@@ -134,9 +134,11 @@ import { listTenant, getTenant, delTenant, addTenant, updateTenant, changeTenant
   syncTenantDict,
   syncTenantConfig
  } from '@/api/system/tenant';
+import { resetAdminPwd } from '@/api/system/user';
 import { TenantForm, TenantQuery, TenantVO } from '@/api/system/tenant/types';
 import { MenuTreeOption } from '@/api/system/menu/types';
 import { useUserStore } from '@/store/modules/user';
+import { to } from 'await-to-js';
 import { treeselect as menuTreeselect, tenantPackageMenuTreeselect } from '@/api/system/menu';
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 const userStore = useUserStore();
@@ -177,7 +179,7 @@ const initFormData: TenantForm = {
   intro: '',
   remark: '',
   status: 0,
-  menuIds:''
+  menuIds: ''
 };
 const data = reactive<PageData<TenantForm, TenantQuery>>({
   form: { ...initFormData },
@@ -208,7 +210,6 @@ const data = reactive<PageData<TenantForm, TenantQuery>>({
 
 const { queryParams, form, rules } = toRefs(data);
 
-
 /** 查询租户列表 */
 const getList = async () => {
   loading.value = true;
@@ -216,11 +217,6 @@ const getList = async () => {
   tenantList.value = res.data.rows;
   total.value = parseInt(res.data.total);
   loading.value = false;
-};
-
-/** 重置密码按钮操作 */
-const handleResetPwd = async (id: string) => {
-
 };
 
 // 租户套餐状态修改
@@ -366,6 +362,27 @@ const handleDelete = async (row?: TenantVO) => {
   proxy?.$modal.msgSuccess('删除成功');
 };
 
+/** 重置密码按钮操作 */
+const handleResetPwd = async (row: TenantVO) => {
+  const [err, res] = await to(
+    ElMessageBox.prompt('请输入"' + row.companyName + '"管理员的新密码', '提示', {
+      confirmButtonText: '确定',
+      cancelButtonText: '取消',
+      closeOnClickModal: false,
+      inputPattern: /^.{5,20}$/,
+      inputErrorMessage: '用户密码长度必须介于 5 和 20 之间',
+      inputValidator: (value) => {
+        if (/<|>|"|'|\||\\/.test(value)) {
+          return '不能包含非法字符：< > " \' \\\ |';
+        }
+      }
+    })
+  );
+  if (!err && res) {
+    await resetAdminPwd(row.id, res.value);
+    proxy?.$modal.msgSuccess('修改成功');
+  }
+};
 
 /** 导出按钮操作 */
 const handleExport = () => {

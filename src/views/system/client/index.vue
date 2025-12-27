@@ -78,7 +78,7 @@
         </el-table-column>
       </el-table>
 
-      <pagination v-show="total > 0" v-model:page="queryParams.page" v-model:limit="queryParams.size" :total="total" @change="getList" />
+      <pagination v-show="total > 0" v-model:page="queryParams.page" v-model:limit="queryParams.size" :total="total" @pagination="getList" />
     </el-card>
     <!-- 添加或修改客户端管理对话框 -->
     <el-dialog v-model="dialog.visible" :title="dialog.title" width="500px" append-to-body>
@@ -183,6 +183,7 @@ const getList = async () => {
   loading.value = true;
   const res = await listClient(queryParams.value);
   clientList.value = res.data.rows;
+  console.log(parseInt(res.data.total));
   total.value = parseInt(res.data.total);
   loading.value = false;
 };
