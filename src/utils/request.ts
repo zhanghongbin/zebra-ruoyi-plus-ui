@@ -10,7 +10,7 @@ import FileSaver from 'file-saver';
 import { getLanguage } from '@/lang';
 import { encryptBase64, encryptWithAes, generateAesKey, decryptWithAes, decryptBase64 } from '@/utils/crypto';
 import { encrypt, decrypt } from '@/utils/jsencrypt';
-
+import router from '@/router';
 const encryptHeader = 'encrypt-key';
 let downloadLoadingInstance: LoadingInstance;
 // 是否显示重新登录
@@ -134,14 +134,22 @@ service.interceptors.response.use(
         }).then(() => {
           isRelogin.show = false;
           useUserStore().logout().then(() => {
-              location.href = import.meta.env.VITE_APP_CONTEXT_PATH + 'index';
+             router.replace({
+              path: '/login',
+              query: {
+                redirect: encodeURIComponent(router.currentRoute.value.fullPath || '/')
+              }
+            })
             });
         }).catch(() => {
           isRelogin.show = false;
         });
       }
       return Promise.reject('无效的会话，或者会话已过期，请重新登录。');
-    } if (code !== HttpStatus.SUCCESS) {
+    } else if (code === -10) {
+      ElNotification.error({ title: msg });
+      return Promise.reject('请重新登录');
+    } else if (code !== HttpStatus.SUCCESS) {
       ElNotification.error({ title: msg });
       return Promise.reject('error');
     } else {
